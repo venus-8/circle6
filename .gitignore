@@ -1,0 +1,178 @@
+# Reference .gitignore: Go + Swift + Node apps, OS/editor, secrets, AI tool dirs.
+# Base: venus-8/backlog-v1. circle6-specific lines at the end.
+
+# ---------------------------------------------------------------------------
+# OS
+# ---------------------------------------------------------------------------
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+Desktop.ini
+
+# ---------------------------------------------------------------------------
+# Editors / IDEs
+# ---------------------------------------------------------------------------
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+*.sublime-project
+*.sublime-workspace
+
+# ---------------------------------------------------------------------------
+# Secrets / local env
+# ---------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+!.pem.example
+
+# ---------------------------------------------------------------------------
+# Go
+# ---------------------------------------------------------------------------
+# Binaries
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+/bin/
+/dist/
+
+# Test + coverage
+*.test
+*.out
+coverage.html
+coverage.txt
+coverage.xml
+*.coverprofile
+profile.cov
+cover.out
+
+# Workspace (optional local)
+go.work
+go.work.sum
+
+# vendor/ — uncomment if you do not commit modules
+# vendor/
+
+# ---------------------------------------------------------------------------
+# Node / Bun / frontend
+# ---------------------------------------------------------------------------
+node_modules/
+jspm_packages/
+web_modules/
+.npm
+.pnpm-store
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/sdks
+!.yarn/versions
+.pnp.*
+.yarn-integrity
+
+# Build / cache
+dist/
+build/Release
+.next/
+.nuxt/
+.output/
+.nitro/
+.vite/
+.turbo/
+.cache/
+.parcel-cache/
+.svelte-kit/
+.docusaurus/
+.astro/
+*.tsbuildinfo
+tsconfig.tsbuildinfo
+.eslintcache
+.stylelintcache
+
+# Logs / diagnostics
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
+
+# Coverage
+coverage/
+*.lcov
+.nyc_output/
+
+# Pack artifacts
+*.tgz
+
+# ---------------------------------------------------------------------------
+# Swift / Xcode
+# ---------------------------------------------------------------------------
+## User settings
+xcuserdata/
+*.xcuserstate
+
+## Derived data / local build
+DerivedData/
+DerivedData-optimized/
+build/
+.build/
+
+## Obj-C / Swift
+*.hmap
+
+## App packaging
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+## Playgrounds
+timeline.xctimeline
+playground.xcworkspace
+
+## Carthage / fastlane (Pods/ usually committed — leave commented)
+Carthage/Build/
+# Pods/
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots/**/*.png
+fastlane/test_output/
+
+# ---------------------------------------------------------------------------
+# AI assistant / agent tool directories
+# ---------------------------------------------------------------------------
+# Dot-prefixed local tool state
+.claude/
+.cursor/
+.grok/
+.chatgpt/
+.deepseek/
+.deepsek/
+
+# Same names without the leading dot
+claude/
+cursor/
+grok/
+chatgpt/
+deepseek/
+deepsek/
+
+# Workshop files dropped into the product folder by mistake
+CLAUDE.md
+AGENTS.md
+claude-memory/
+
+# ---------------------------------------------------------------------------
+# circle6 product
+# ---------------------------------------------------------------------------
+.docs-check.log
+.docs-sweep.log
