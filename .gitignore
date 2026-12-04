@@ -1,5 +1,5 @@
 # Reference .gitignore: Go + Swift + Node apps, OS/editor, secrets, AI tool dirs.
-# Base: venus-8/backlog-v1. circle6-specific lines at the end.
+# Stack base from the org's opensource reference repo; circle6-specific lines at the end.
 
 # ---------------------------------------------------------------------------
 # OS

@@ -1,0 +1,66 @@
+name: Circle6
+
+# Version from git via
+# Config/Version.xcconfig (preGenCommand), stale-project guard by content hashes (postGenCommand +
+# the "Verify Generated Project" phase). Deviations: no sandbox,
+# GitRevision from GIT_REVISION in the xcconfig via `info:` (no phase), local package Circle6Kit instead of SPM dependencies.
+options:
+  bundleIdPrefix: app
+  createIntermediateGroups: true
+  deploymentTarget:
+    macOS: "15.0"
+  preGenCommand: ./scripts/project-generation.sh xcconfig
+  postGenCommand: ./scripts/project-generation.sh stamp
+
+# MARKETING_VERSION / CURRENT_PROJECT_VERSION live only in the generated xcconfig; never add them
+# under a target's `settings:` (a build setting there shadows the xcconfig).
+configFiles:
+  Debug: Config/Version.xcconfig
+  Release: Config/Version.xcconfig
+
+packages:
+  Circle6Kit:
+    path: Circle6Kit
+
+targets:
+  Circle6:
+    type: application
+    platform: macOS
+    deploymentTarget: "15.0"
+    sources:
+      - path: Sources
+    dependencies:
+      - package: Circle6Kit
+    # Custom key: INFOPLIST_KEY_<custom> is not passed through by Xcode, so xcodegen writes a plist that
+    # Xcode merges with the generated one (GENERATE_INFOPLIST_FILE). Config/ is generated and ignored.
+    info:
+      path: Config/Info.plist
+      properties:
+        GitRevision: $(GIT_REVISION)
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.circle6
+        PRODUCT_NAME: Circle6
+        SWIFT_VERSION: "6.0"
+        GENERATE_INFOPLIST_FILE: "YES"
+        INFOPLIST_KEY_CFBundleDisplayName: Circle6
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.developer-tools
+        INFOPLIST_KEY_LSMinimumSystemVersion: "15.0"
+        INFOPLIST_KEY_NSLocalNetworkUsageDescription: "Circle6 reads the circle6 API on your local network."
+        CODE_SIGN_STYLE: Automatic
+        ENABLE_HARDENED_RUNTIME: "NO"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    preBuildScripts:
+      - name: "Verify Generated Project"
+        script: |
+          #!/bin/sh
+          "${SRCROOT}/scripts/project-generation.sh" check
+        basedOnDependencyAnalysis: false
+
+schemes:
+  Circle6:
+    build:
+      targets:
+        Circle6: all
+    run:
+      config: Debug

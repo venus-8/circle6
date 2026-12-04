@@ -1,0 +1,35 @@
+# Stack base from the org's opensource reference repo; circle6-specific lines at the end.
+.git
+.github
+.env
+.env.*
+!.env.example
+node_modules
+.DS_Store
+.claude
+.cursor
+.grok
+.chatgpt
+.deepseek
+.deepsek
+claude
+cursor
+grok
+chatgpt
+deepseek
+deepsek
+*.md
+docs
+claude-memory
+CLAUDE.md
+AGENTS.md
+
+# circle6: Go image does not need the macOS app tree or local build output
+macos
+build
+*.test
+*.out
+coverage
+logs
+.docs-check.log
+.docs-sweep.log
