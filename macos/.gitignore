@@ -1,0 +1,5 @@
+Circle6.xcodeproj/
+Config/
+build/
+.build/
+.swiftpm/
