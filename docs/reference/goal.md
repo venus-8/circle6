@@ -144,7 +144,7 @@ An IPv4 packet that would be longer than the TUN MTU (1500) after translation is
 - **Build.** Native binaries are the deliverable (#4), built by `make build`; `make docker` builds local images only.
 - **Publish-ready at every commit:**
   - no secrets, personal addresses or VPS hosts;
-  - license: MIT (`LICENSE`).
+  - license: MITNC-1.0 (`LICENSE`).
 
 ## Assumptions
 
